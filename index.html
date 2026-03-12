@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & ML Exam Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d14;--surface:#111827;--surface2:#1a2233;--border:#1f2d45;--accent:#6366f1;--accent2:#8b5cf6;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;--blue:#3b82f6;--text:#e2e8f0;--muted:#64748b;--card:#141c2e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;line-height:1.6}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:.5rem;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;padding:.4rem .8rem;border-radius:6px;transition:.2s;border:1px solid transparent}
+.nav-links a:hover{color:var(--text);border-color:var(--border);background:var(--surface2)}
+/* HERO */
+.hero{text-align:center;padding:5rem 2rem 3rem;background:radial-gradient(ellipse 800px 400px at 50% 0%,rgba(99,102,241,.12),transparent)}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.2;margin-bottom:1rem;background:linear-gradient(135deg,#e2e8f0,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:600px;margin:0 auto 2rem}
+.stats-row{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:2rem}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:.5rem 1.4rem;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.stat-pill span{font-weight:700;color:var(--accent)}
+/* PROGRESS BAR */
+.progress-bar-wrap{max-width:700px;margin:2rem auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem}
+.pb-label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:.6rem}
+.pb-track{height:8px;background:var(--border);border-radius:50px;overflow:hidden}
+.pb-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:50px;width:0%;transition:.4s}
+/* SECTION LAYOUT */
+.sections-wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem}
+.section-block{margin-bottom:3rem}
+.section-title{display:flex;align-items:center;gap:.8rem;font-size:1.4rem;font-weight:700;color:var(--text);padding:1rem 0 1.2rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.section-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .8rem;border-radius:50px;letter-spacing:.05em}
+/* TABS */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:.5rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:500;transition:.2s;font-family:inherit}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab-btn:hover:not(.active){color:var(--text);border-color:var(--accent)}
+/* QUESTION CARD */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.2rem;transition:.2s}
+.q-card:hover{border-color:rgba(99,102,241,.3)}
+.q-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.q-num{min-width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0}
+.q-stem{font-size:.97rem;font-weight:500;color:var(--text);flex:1;line-height:1.7}
+.q-marks{font-size:.78rem;color:var(--accent2);font-weight:600;margin-left:auto;white-space:nowrap;background:rgba(139,92,246,.12);padding:.2rem .6rem;border-radius:6px}
+/* MCQ Options */
+.options{display:grid;gap:.6rem;margin:.8rem 0 1rem 0}
+.opt{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-size:.88rem;cursor:pointer;transition:.2s;position:relative}
+.opt:hover{border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.05)}
+.opt.correct{background:rgba(16,185,129,.1);border-color:var(--green);color:#d1fae5}
+.opt.wrong{background:rgba(239,68,68,.08);border-color:var(--red)}
+.opt-letter{min-width:26px;height:26px;background:var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+.opt.correct .opt-letter{background:var(--green);color:#fff}
+.opt.wrong .opt-letter{background:var(--red);color:#fff}
+/* ANS TOGGLE */
+.ans-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:.45rem 1rem;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:500;transition:.2s;font-family:inherit;display:flex;align-items:center;gap:.4rem}
+.ans-btn:hover{border-color:var(--accent);color:var(--accent)}
+.answer-block{display:none;margin-top:1rem;padding:1rem 1.2rem;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.25);border-radius:10px;font-size:.88rem;line-height:1.7}
+.answer-block.visible{display:block}
+.answer-block strong{color:var(--green)}
+/* Truth table */
+.tt-wrap{overflow-x:auto;margin:1rem 0}
+table.tt{border-collapse:collapse;font-size:.82rem;font-family:'JetBrains Mono',monospace}
+table.tt th,table.tt td{border:1px solid var(--border);padding:.45rem .9rem;text-align:center}
+table.tt th{background:var(--surface2);color:var(--accent);font-weight:600}
+table.tt td.result{background:rgba(16,185,129,.1);color:var(--green);font-weight:700}
+/* TAG */
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:.15rem .55rem;border-radius:4px;margin-right:.4rem}
+.tag-orig{background:rgba(245,158,11,.12);color:var(--yellow);border:1px solid rgba(245,158,11,.25)}
+.tag-gen{background:rgba(99,102,241,.12);color:var(--accent);border:1px solid rgba(99,102,241,.25)}
+.tag-hard{background:rgba(239,68,68,.1);color:var(--red)}
+/* Global btns */
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:.6rem 1.4rem;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.controls-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center}
+/* scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* mobile */
+@media(max-width:600px){.nav-links{display:none}.hero h1{font-size:1.8rem}.stats-row{gap:1rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">⚡ AI Study Hub</div>
+    <div class="nav-links">
+      <a href="#original">Original Exam</a>
+      <a href="#structured">Structured Qs</a>
+      <a href="#mcq">MCQ Bank</a>
+      <a href="#logic">Logic Proofs</a>
+      <a href="#peas">PEAS Tasks</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>AI &amp; ML Exam Study Hub</h1>
+  <p>Master Artificial Intelligence concepts with original exam questions, model answers, and a full generated question bank.</p>
+  <div class="stats-row">
+    <div class="stat-pill">📋 Original Exam <span>15 Qs</span></div>
+    <div class="stat-pill">📝 Structured <span>16 Qs</span></div>
+    <div class="stat-pill">🎯 MCQ Bank <span>60 Qs</span></div>
+    <div class="stat-pill">🔢 Logic Proofs <span>4 Qs</span></div>
+    <div class="stat-pill">📊 PEAS Tasks <span>3 Qs</span></div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="pb-label"><span>Study Progress</span><span id="prog-text">0 / 98 answered</span></div>
+    <div class="pb-track"><div class="pb-fill" id="pb-fill"></div></div>
+  </div>
+  <div class="controls-row" style="justify-content:center;margin-top:1rem">
+    <button class="btn-primary" onclick="revealAll()">👁 Reveal All Answers</button>
+    <button class="btn-primary" style="background:var(--surface2);border:1px solid var(--border);color:var(--muted)" onclick="hideAll()">🙈 Hide All Answers</button>
+  </div>
+</div>
+
+<div class="sections-wrap">
+<!-- ========== ORIGINAL EXAM ========== -->
+<div class="section-block" id="original">
+  <div class="section-title"><span class="section-badge">ORIGINAL</span> Original Exam Questions &amp; Model Answers</div>
+  <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.9rem">These are the actual exam questions provided. Click <em>Show Answer</em> to reveal the model answer for each.</p>
+
+  <!-- SECTION A -->
+  <h3 style="color:var(--accent2);margin-bottom:1rem;font-size:1rem;font-weight:700;letter-spacing:.05em">SECTION A — COMPULSORY</h3>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">A1</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>List the steps and general workflow involved in a Machine Learning (ML) model that classifies an email as either spam or not spam.</div>
+      <span class="q-marks">12 marks</span>
+    </div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    </div>
+    <div class="answer-block">
+      <strong>Step 1 — Gather Data:</strong> Collect a large dataset of emails, both spam and legitimate (ham), labelled accordingly.<br><br>
+      <strong>Step 2 — Feature Extraction:</strong> Identify relevant properties from each email, such as: the sender's address, time sent, subject line keywords, presence of links, and specific words in the body (e.g., "free", "win", "prize").<br><br>
+      <strong>Step 3 — Data Preparation:</strong><br>
+      &nbsp;&nbsp;• <em>Limit bias</em> — ensure the dataset represents a balanced mix of spam and non-spam. Randomize the data.<br>
+      &nbsp;&nbsp;• <em>Split data</em> — allocate ~70–80% for training and 20–30% for testing.<br>
+      &nbsp;&nbsp;• <em>Manipulate data</em> — remove duplicates, correct typos, normalize text to lowercase.<br><br>
+      <strong>Step 4 — Choose a Learning Algorithm:</strong> Select a classification algorithm appropriate for the task (e.g., Naïve Bayes, Decision Tree, Logistic Regression).<br><br>
+      <strong>Step 5 — Training:</strong> Feed the training data to the algorithm. The model learns patterns that distinguish spam from non-spam emails and incrementally improves.<br><br>
+      <strong>Step 6 — Evaluation:</strong> Run the held-out test data through the trained model. Measure accuracy, precision, recall, and F1-score to determine performance on unseen data.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">A2</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>State two (2) ways involved in determining the intelligence of an agent.</div>
+      <span class="q-marks">3 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. The Turing Test</strong> — A human interrogator interacts with the agent and tries to determine if it is human or machine. An agent that cannot be distinguished from a human is considered intelligent.<br><br>
+      <strong>2. Performance Measure / Rationality</strong> — Intelligence can be assessed by measuring how well an agent maximizes its performance measure in its task environment over time (i.e., how rationally it acts relative to its goals).
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">A3</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>Briefly differentiate between Episodic and Sequential task environments.</div>
+      <span class="q-marks">3 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>Episodic:</strong> The agent's experience is divided into atomic episodes. In each episode the agent perceives and performs a single action. The current episode is <em>independent</em> of previous ones — decisions do not affect future episodes.<br>
+      <em>Example: A quality-control robot inspecting individual items on a conveyor belt.</em><br><br>
+      <strong>Sequential:</strong> The current decision can affect all future decisions. The agent must consider long-term consequences. Experiences are linked together in a sequence.<br>
+      <em>Example: A chess-playing agent — every move affects the rest of the game.</em>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">A4</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>List the four kinds of agents.</div>
+      <span class="q-marks">8 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Simple Reflex Agents</strong> — Select actions based entirely on the current percept using condition-action rules. Fail in partially observable environments.<br><br>
+      <strong>2. Model-Based Reflex Agents</strong> — Maintain an internal state and a model of the world to handle partially observable environments. Track percept history and update their internal model based on action effects.<br><br>
+      <strong>3. Goal-Based Agents</strong> — Use defined goals to identify desirable states. Consider future scenarios and choose actions that bring them closer to their goals. More flexible than reflex agents.<br><br>
+      <strong>4. Utility-Based Agents</strong> — Use a utility function (internalizing the performance measure) instead of simple goals. Choose action sequences that maximize expected utility, enabling nuanced trade-offs between competing desirable states.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">A5</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>Give two (2) reasons why plain Natural Language is not used to represent assertions in logics.</div>
+      <span class="q-marks">4 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Ambiguity:</strong> Natural language sentences can have multiple valid interpretations. For formal logic, every assertion must have exactly one unambiguous meaning. For example, "I saw the man with the telescope" is structurally ambiguous.<br><br>
+      <strong>2. Lack of built-in reasoning mechanism:</strong> Natural language has no formal inference system. Logic requires a mechanism to derive new truths from existing ones (inference rules), which natural language grammar does not provide.
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <h3 style="color:var(--accent2);margin:2rem 0 1rem;font-size:1rem;font-weight:700;letter-spacing:.05em">SECTION B</h3>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B1a</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>State the two main components of a knowledge base agent.</div>
+      <span class="q-marks">2 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Knowledge Base (KB)</strong> — A set of sentences in a formal language that contains the agent's background knowledge, perceived knowledge, current world state, and chosen actions.<br><br>
+      <strong>2. Inference Engine</strong> — A reasoning mechanism that derives new conclusions from the sentences in the KB, enabling the agent to decide what action to take.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B1b</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>State two (2) limitations of propositional logic.</div>
+      <span class="q-marks">3 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Limited Expressive Power:</strong> Propositional logic cannot represent objects, their individual properties, or the relationships between them. It can only express atomic facts as whole propositions.<br><br>
+      <strong>2. No Quantification:</strong> It cannot express general statements like "all kings are persons" or "there exists a crown on John's head." First-Order Predicate Logic (FOPL) is needed for such expressions.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B1c</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>Using a truth table, prove that: ¬(p ∨ (¬p ∧ q)) ⟺ ¬p ∧ ¬q</div>
+      <span class="q-marks">8 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <div class="tt-wrap">
+        <table class="tt">
+          <tr><th>p</th><th>q</th><th>¬p</th><th>¬q</th><th>¬p∧q</th><th>p∨(¬p∧q)</th><th>¬(p∨(¬p∧q))</th><th>¬p∧¬q</th><th>LHS⟺RHS</th></tr>
+          <tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td class="result">T</td></tr>
+          <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td><td class="result">T</td></tr>
+          <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td><td class="result">T</td></tr>
+          <tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td class="result">T</td></tr>
+        </table>
+      </div>
+      <strong>Conclusion:</strong> The bi-conditional column is TRUE in all four rows. Therefore the equivalence ¬(p ∨ (¬p ∧ q)) ⟺ ¬p ∧ ¬q is proved. ✓
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B1d</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>What is the difference between Weak AI and Strong AI?</div>
+      <span class="q-marks">2 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>Weak AI:</strong> Systems designed and trained for a specific, narrow task. They simulate intelligence for that task but have no general understanding or consciousness. Example: spam filters, chess programs.<br><br>
+      <strong>Strong AI:</strong> A hypothetical system that possesses general-purpose intelligence equivalent to (or exceeding) human cognition. It would understand, reason, and adapt across any domain — like a human mind. Example: Artificial General Intelligence (AGI).
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B2a</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>What is bias in AI?</div>
+      <span class="q-marks">2 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>Bias in AI</strong> refers to systematic errors or unfair skews in a model's output, caused by prejudiced assumptions embedded in the training data or algorithm design. Bias distorts results and lowers accuracy. Common types include: <em>sample bias, exclusion bias, observer bias,</em> and <em>recall bias</em>.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B2b</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>For each of the following agent types, give a PEAS description in tabular form: (i) Medical diagnosis system &nbsp; (ii) Playing soccer.</div>
+      <span class="q-marks">5 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>(i) Medical Diagnosis System</strong>
+      <div class="tt-wrap"><table class="tt">
+        <tr><th>PEAS</th><th>Details</th></tr>
+        <tr><td>Performance</td><td>Diagnostic accuracy, patient recovery rate, minimizing misdiagnoses</td></tr>
+        <tr><td>Environment</td><td>Patient records, symptoms, test results, medical databases</td></tr>
+        <tr><td>Actuators</td><td>Display diagnosis, recommend treatment, generate reports</td></tr>
+        <tr><td>Sensors</td><td>Keyboard input, lab results, scan images, patient history data</td></tr>
+      </table></div>
+      <strong>(ii) Playing Soccer</strong>
+      <div class="tt-wrap"><table class="tt">
+        <tr><th>PEAS</th><th>Details</th></tr>
+        <tr><td>Performance</td><td>Goals scored, goals conceded, possession %, wins</td></tr>
+        <tr><td>Environment</td><td>Soccer field, ball, teammates, opponents, referee, goals</td></tr>
+        <tr><td>Actuators</td><td>Legs (kick, run), arms (balance), voice (communicate)</td></tr>
+        <tr><td>Sensors</td><td>Eyes (vision), ears (sound), proprioception (body position)</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B2c</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>Represent the following sentences using connectives and present using truth table: (i) Bob is happy iff Mary is dancing &nbsp; (ii) If raining, it is cold &nbsp; (iii) John is happy OR Mary is sad &nbsp; (iv) John is happy AND Mary is sad.</div>
+      <span class="q-marks">8 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      Let: B=Bob happy, M=Mary dancing, R=Raining, C=Cold, J=John happy, S=Mary sad<br><br>
+      (i) B ⟺ M &nbsp;&nbsp; (ii) R ⇒ C &nbsp;&nbsp; (iii) J ∨ S &nbsp;&nbsp; (iv) J ∧ S<br><br>
+      <div class="tt-wrap"><table class="tt">
+        <tr><th>B</th><th>M</th><th>B⟺M</th><th>R</th><th>C</th><th>R⇒C</th><th>J</th><th>S</th><th>J∨S</th><th>J∧S</th></tr>
+        <tr><td>T</td><td>T</td><td class="result">T</td><td>T</td><td>T</td><td class="result">T</td><td>T</td><td>T</td><td class="result">T</td><td class="result">T</td></tr>
+        <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td class="result">T</td><td>F</td></tr>
+        <tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td class="result">T</td><td>F</td><td>T</td><td class="result">T</td><td>F</td></tr>
+        <tr><td>F</td><td>F</td><td class="result">T</td><td>F</td><td>F</td><td class="result">T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B3a</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>In what instance will the proposition (¬p ∧ (q ⇒ s)) be true? Prove using truth table.</div>
+      <span class="q-marks">6 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <div class="tt-wrap"><table class="tt">
+        <tr><th>p</th><th>q</th><th>s</th><th>¬p</th><th>q⇒s</th><th>¬p∧(q⇒s)</th></tr>
+        <tr><td>T</td><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+        <tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+        <tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+        <tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+        <tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td class="result">T</td></tr>
+        <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+        <tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td class="result">T</td></tr>
+        <tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td class="result">T</td></tr>
+      </table></div>
+      <strong>Conclusion:</strong> The proposition is TRUE when <strong>p is FALSE</strong> AND either (q is TRUE and s is TRUE), (q is FALSE and s is TRUE), or (q is FALSE and s is FALSE). In all cases, p must be FALSE and q ⇒ s must hold.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B3b</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>List the top four (4) Techniques of Artificial Intelligence.</div>
+      <span class="q-marks">4 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Machine Learning</strong> — Enabling systems to learn from data and improve performance over time.<br>
+      <strong>2. Deep Learning</strong> — A subset of ML using multi-layered neural networks for complex pattern recognition.<br>
+      <strong>3. Natural Language Processing (NLP)</strong> — Enabling machines to understand, interpret, and generate human language.<br>
+      <strong>4. Computer Vision</strong> — Allowing machines to interpret and understand visual information from images and video.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B3c</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>State the two (2) types of Artificial Intelligence.</div>
+      <span class="q-marks">2 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Weak AI (Narrow AI)</strong> — Designed for a specific task or narrow domain. Cannot generalize beyond its training. Example: spam filters, voice assistants.<br><br>
+      <strong>2. Strong AI (General AI)</strong> — A hypothetical system with human-level intelligence capable of performing any intellectual task a human can. Does not yet exist.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num">B3d</div>
+      <div class="q-stem"><span class="tag tag-orig">Original</span>List the types of machine learning and give an example of each.</div>
+      <span class="q-marks">3 marks</span>
+    </div>
+    <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
+    <div class="answer-block">
+      <strong>1. Supervised Learning</strong> — Trains on labelled input-output pairs. Example: Email spam classification.<br><br>
+      <strong>2. Unsupervised Learning</strong> — Trains on unlabelled data and finds hidden patterns. Example: Customer segmentation / clustering.<br><br>
+      <strong>3. Reinforcement Learning</strong> — An agent learns by receiving rewards or penalties for actions taken in an environment. Example: Training a robot to walk, or an AI to play video games (e.g., AlphaGo).
+    </div>
+  </div>
+</div>
+<!-- END ORIGINAL EXAM -->
+
+<!-- ========== GENERATED STRUCTURED ========== -->
+<div class="section-block" id="structured">
+  <div class="section-title"><span class="section-badge">GENERATED</span> Generated Structured Questions</div>
+  <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.9rem">New questions engineered to match the original examiner's style, cognitive depth, and topic weighting.</p>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S1</div><div class="q-stem"><span class="tag tag-gen">Generated</span>State the formal definition of Machine Learning as given by Mitchell (1997), clearly identifying the three components T, E, and P.</div><span class="q-marks">3 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Definition:</strong> "A computer program learns from experience E with respect to some class of tasks T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E."<br><br><strong>T (Task):</strong> The specific activity performed (e.g., classifying email as spam).<br><strong>E (Experience):</strong> The data or interactions the agent learns from.<br><strong>P (Performance Measure):</strong> The metric used to evaluate how well T is performed.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S2</div><div class="q-stem"><span class="tag tag-gen">Generated</span>List four (4) properties used to characterize task environments.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block">Any four of:<br><strong>1.</strong> Fully vs. Partially Observable<br><strong>2.</strong> Single-agent vs. Multi-agent<br><strong>3.</strong> Deterministic vs. Stochastic<br><strong>4.</strong> Episodic vs. Sequential<br><strong>5.</strong> Static vs. Dynamic<br><strong>6.</strong> Discrete vs. Continuous</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S3</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Briefly differentiate between deterministic and stochastic task environments, giving one example of each.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Deterministic:</strong> The next state is completely determined by the current state and the agent's action. No randomness or unpredictability. <em>Example: Chess.</em><br><br><strong>Stochastic:</strong> The next state is not fully predictable from the current state and action alone — uncertainty exists. <em>Example: Taxi driving</em> (other drivers, weather, and pedestrians introduce unpredictability).</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S4</div><div class="q-stem"><span class="tag tag-gen">Generated</span>List three (3) everyday applications of Artificial Intelligence and briefly describe how AI is used in each.</div><span class="q-marks">6 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block">Any three:<br><strong>1. Banking:</strong> Automated check reading, signature verification, fraud detection using pattern recognition.<br><strong>2. Healthcare:</strong> Medical diagnosis systems that analyze symptoms; robotic surgical systems like DaVinci.<br><strong>3. Marketing:</strong> Data mining algorithms analyze digital responses to identify consumer patterns and target segments.<br><strong>4. Security:</strong> Biometric systems use fingerprints, iris scans, or voice patterns for identification.<br><strong>5. Finance:</strong> Learning algorithms predict future stock values from historical data.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S5</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Describe the role of sensors and actuators in an intelligent agent. Give two examples of each for a human agent.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Sensors:</strong> Devices/organs used by the agent to perceive its environment. Human examples: <em>eyes</em> (vision), <em>ears</em> (hearing).<br><br><strong>Actuators:</strong> Devices/organs used by the agent to act upon its environment. Human examples: <em>hands</em> (manipulation), <em>voice</em> (communication).</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S6</div><div class="q-stem"><span class="tag tag-gen">Generated</span>State the four (4) factors that determine rationality in an agent.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>1.</strong> The performance measure defining the criterion for success.<br><strong>2.</strong> The agent's prior knowledge of the environment.<br><strong>3.</strong> The available actions the agent can perform.<br><strong>4.</strong> The percept sequence to date (everything the agent has perceived so far).</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S7</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Briefly differentiate between a rational agent and an omniscient agent.</div><span class="q-marks">3 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Rational Agent:</strong> Maximizes <em>expected</em> performance based on available knowledge and percepts. Achievable in the real world.<br><br><strong>Omniscient Agent:</strong> Knows the <em>exact actual outcome</em> of every action in advance. This is impossible in reality — it is a theoretical ideal.<br><br>Key distinction: Rationality is about doing the best with what you know; omniscience is knowing everything.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S8</div><div class="q-stem"><span class="tag tag-gen">Generated</span>List the six (6) steps involved in the general Machine Learning workflow.</div><span class="q-marks">6 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>1.</strong> Gather Data<br><strong>2.</strong> Feature Extraction<br><strong>3.</strong> Data Preparation (limiting bias, splitting, manipulating data)<br><strong>4.</strong> Choose a Learning Algorithm<br><strong>5.</strong> Training<br><strong>6.</strong> Evaluation</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S9</div><div class="q-stem"><span class="tag tag-gen">Generated</span>List four (4) types of bias that can affect a Machine Learning dataset.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>1. Sample Bias</strong> — The dataset does not represent the true population.<br><strong>2. Exclusion Bias</strong> — Certain groups or data types are excluded from the training set.<br><strong>3. Observer Bias</strong> — The person collecting data influences the results through their expectations.<br><strong>4. Recall Bias</strong> — Inaccuracies in historical data due to poor record-keeping or memory.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S10</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Differentiate between supervised and unsupervised machine learning, giving one example use case for each.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Supervised Learning:</strong> Trains on labelled input-output pairs (X, f(X)). The algorithm learns to map inputs to known outputs. Example: <em>Email spam classification.</em><br><br><strong>Unsupervised Learning:</strong> Trains on unlabelled data (X) only. The algorithm finds hidden patterns or groupings on its own. Example: <em>Customer segmentation / clustering.</em></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S11</div><div class="q-stem"><span class="tag tag-gen">Generated</span>State three (3) types of logical inference used in automated reasoning, and give a brief description of each.</div><span class="q-marks">6 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>1. Deduction:</strong> Concluding a specific case from a general rule. Example: All men are mortal + Marcus is a man → Marcus is mortal.<br><br><strong>2. Induction:</strong> Building a general rule from specific observed cases. Example: Observing many swans are white → all swans are white (a generalization).<br><br><strong>3. Abduction:</strong> Making a hypothetical conclusion from premises and observations. Example: A doctor sees symptoms (fever, cough) and concludes a probable disease — a "best guess" diagnosis.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S12</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Differentiate between weak AI and strong AI, providing one characteristic example of each.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Weak AI (Narrow AI):</strong> Designed for one specific task. It performs well in its domain but cannot generalize. Has no consciousness or genuine understanding. Example: <em>Chess-playing programs, spam filters, voice assistants (Siri).</em><br><br><strong>Strong AI (General AI):</strong> A hypothetical system with general-purpose intelligence equal to or exceeding human cognition. It could understand, reason, and adapt to any domain like a human. Example: <em>Artificial General Intelligence (AGI) — does not yet exist.</em></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S13</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Explain the Chinese Room thought experiment and state what it argues about AI.</div><span class="q-marks">4 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>The Chinese Room</strong> (John Searle): A person locked in a room manipulates Chinese symbols according to English rule books. They produce correct Chinese outputs without understanding Chinese at all.<br><br><strong>Argument:</strong> Computers manipulate symbols based on programmed rules but have no genuine semantic understanding. Symbol processing alone does not constitute real intelligence or consciousness.<br><br>This challenges the view that a program passing the Turing Test would truly be "thinking."</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S14</div><div class="q-stem"><span class="tag tag-gen">Generated</span>List the five (5) main categories of robots and briefly describe each.</div><span class="q-marks">10 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>1. Preset Robots:</strong> Preprogrammed to perform the exact same task repeatedly. No learning or adaptation. Example: factory assembly line arms.<br><br><strong>2. Cobots (Collaborative Robots):</strong> Designed to work safely alongside humans in shared workspaces. Example: BMW collaborative assembly robots.<br><br><strong>3. Stand-Alone Robots:</strong> Act and learn autonomously without direct human control. Example: Roomba vacuum, autonomous drones.<br><br><strong>4. Remote-Controlled Robots:</strong> Operated remotely by humans, typically in dangerous environments. Example: Bomb disposal robots, NASA Mars rovers.<br><br><strong>5. Supplementary Robots:</strong> Enhance or replace human physical capabilities. Example: Prosthetic limbs, exoskeletons for mobility assistance.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S15</div><div class="q-stem"><span class="tag tag-gen">Generated</span>State four (4) core disciplines that contribute to AI development and explain each contribution.</div><span class="q-marks">8 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block">Any four:<br><strong>Mathematics:</strong> Provides algorithms, formal logic, probability theory, and methods for knowledge representation.<br><strong>Economics:</strong> Contributes utility theory, decision theory, and the rational agent framework.<br><strong>Neuroscience:</strong> Models neurons as information-processing units, inspiring artificial neural networks.<br><strong>Psychology:</strong> Informs understanding of human perception, behavior, and knowledge representation.<br><strong>Linguistics:</strong> Provides theories of grammar and language structure for NLP and knowledge representation.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">S16</div><div class="q-stem"><span class="tag tag-gen">Generated</span>List four (4) components of a robot's hardware architecture and describe the function of each.</div><span class="q-marks">8 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>1. Sensors:</strong> Measure properties of the environment such as velocity, position, force, and temperature. Used to perceive the world.<br><strong>2. CPU / Controller:</strong> Processes sensor data and directs the effectors. Acts as the robot's "brain."<br><strong>3. Power Supply:</strong> Converts electrical energy into the mechanical energy needed to operate the robot.<br><strong>4. Effectors / Actuators:</strong> Physical components (hands, legs, wheels, motors) that carry out actions in the world.</div></div>
+</div>
+<!-- END GENERATED STRUCTURED -->
+
+<!-- ========== MCQ BANK ========== -->
+<div class="section-block" id="mcq">
+  <div class="section-title"><span class="section-badge">MCQ</span> Multiple-Choice Question Bank — 60 Questions</div>
+  <p style="color:var(--muted);margin-bottom:1rem;font-size:.9rem">Click any option to check your answer. Green = correct, Red = wrong.</p>
+
+  <h3 style="color:var(--accent2);margin-bottom:1rem;font-size:.95rem;font-weight:700">MODULE 1: AI Foundations</h3>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M1</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following best describes John McCarthy's definition of Artificial Intelligence?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The study of human brain activity using neuroscience models</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>The science and engineering of making intelligent machines</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>A system that exclusively models how humans think</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The replacement of all human decision-making with computers</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M2</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following is NOT a capability required to pass the Turing Test?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Knowledge representation</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Natural language understanding</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Physical locomotion in the real world</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Learning and adaptation</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M3</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Modern AI research focuses MOST predominantly on which approach?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Modeling how humans think</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Modeling how humans act</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Modeling how ideal agents think</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Modeling how ideal agents act</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M4</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In which year was the term "Artificial Intelligence" officially adopted at the Dartmouth meeting?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>1943</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>1950</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>1956</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>1969</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M5</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Deep Blue defeated world chess champion Garry Kasparov in which year?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>1986</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>1990</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>1997</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>2001</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M6</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which discipline contributes utility theory and decision theory to Artificial Intelligence?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Neuroscience</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Psychology</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Linguistics</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Economics</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M7</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Current speech recognition systems achieve approximately what accuracy on a small, controlled vocabulary?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>60–70%</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>75–85%</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>99%</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>100%</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M8</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>The Chinese Room argument concludes that:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Computers can understand language if trained on enough data</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Symbol manipulation is sufficient for genuine intelligence</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Computers manipulate symbols but lack true semantic understanding</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Human language cannot be modeled computationally</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M9</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following is an AI application in the security domain?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Portfolio management using historical stock data</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Fraud detection in bank transactions</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Biometric identification using fingerprints or iris scans</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Data mining to target consumer segments</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M10</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>The two types of Artificial Intelligence are:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Narrow AI and Deep AI</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Weak AI and Strong AI</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Symbolic AI and Neural AI</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Reactive AI and Proactive AI</div></div></div>
+
+  <h3 style="color:var(--accent2);margin:2rem 0 1rem;font-size:.95rem;font-weight:700">MODULE 2: Intelligent Agents</h3>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M11</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>What term describes the complete history of everything an agent has ever perceived?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Percept</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Agent function</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Percept sequence</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Agent state</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M12</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>An agent function maps:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Actions to outcomes</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Percept sequences to actions</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Environment states to sensors</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Goals to utility values</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M13</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>A rational agent is best defined as one that:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Always achieves the best possible outcome in the environment</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Has complete knowledge of the environment at all times</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Selects actions to maximize its expected performance measure</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Behaves identically to a human in similar situations</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M14</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which agent type relies exclusively on condition-action rules and the current percept, with no memory?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Model-based reflex agent</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Goal-based agent</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Utility-based agent</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Simple reflex agent</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M15</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>A model-based reflex agent differs from a simple reflex agent primarily because it:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Uses a utility function to rank possible outcomes</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Maintains an internal state to track unobservable parts of the environment</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Only acts when a specific goal has been defined</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Requires a fully observable environment to function correctly</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M16</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which type of agent uses a utility function that internalizes the performance measure?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Simple reflex agent</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Model-based reflex agent</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Goal-based agent</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Utility-based agent</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M17</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In PEAS, what does the letter "E" stand for?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Evaluation</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Environment</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Execution</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Efficiency</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M18</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following is an example of a multi-agent environment?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Solving a crossword puzzle</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>A single robot navigating a warehouse</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>A chess game between two AI systems</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>An email spam classifier analyzing an inbox</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M19</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In a static environment:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The environment changes while the agent deliberates</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>The performance score changes even if the environment does not</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>The environment does not change while the agent deliberates</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The agent must update its model continuously in real time</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M20</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>An episodic task environment is one in which:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The agent's current decision affects all future decisions</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>The agent perceives and acts in atomic, independent episodes</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>The agent must maintain a full history of past percepts to act</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The environment is too complex for sequential decisions</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M21</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>A taxi-driving agent operates in which type of task environment regarding observability?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Fully observable</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Partially observable</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Deterministic</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Episodic</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M22</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which is a correct sensor-actuator pair for a software agent?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Eyes → Hands</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Keyboard input → Screen display</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Cameras → GPS</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Ears → Voice</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M23</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which statement correctly describes the relationship between rationality and perfection?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>A rational agent always achieves perfect outcomes in any environment</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Perfection maximizes expected performance; rationality maximizes actual performance</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Rationality maximizes expected performance; perfection maximizes actual performance</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>A rational agent and a perfect agent are identical in capability</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M24</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which PEAS component for an automated taxi driver would include "cameras, sonar, and GPS"?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Performance</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Environment</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Actuators</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Sensors</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M25</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which property distinguishes a discrete environment from a continuous one?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Whether the environment involves single or multiple agents</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Whether states, time, percepts, and actions take distinct or fluid values</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Whether the environment's score changes over time</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Whether the agent has full or partial observability</div></div></div>
+
+  <h3 style="color:var(--accent2);margin:2rem 0 1rem;font-size:.95rem;font-weight:700">MODULE 3: Knowledge Representation &amp; Logic</h3>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M26</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Why is natural language NOT used to represent assertions in formal logic?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Natural language is too short to encode complex rules</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Natural language is ambiguous and lacks a built-in reasoning mechanism</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Natural language cannot express negation or conditional statements</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Natural language requires too much computational memory to store</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M27</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>A Knowledge Base (KB) contains which of the following?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Only the agent's sensor data from the current time step</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Background knowledge, perceived knowledge, the world state, and chosen actions</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Only the rules and inference engine for decision-making</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The agent's utility function and performance history</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M28</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In propositional logic, the connective ⇔ (double arrow) represents:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Implication (if-then)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Conjunction (and)</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Bi-conditional (if and only if)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Disjunction (or)</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M29</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which propositional logic connective creates a conjunction?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>¬ (not)</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>∧ (and)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>∨ (or)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>⇒ (implies)</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M30</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>A sentence in propositional logic is called valid (a tautology) if it is:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>True in at least one possible model</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>True in a specific model when certain conditions hold</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>True in all possible models</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Logically derived from a known set of premises</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M31</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>A sentence that is true in at least one model is called:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Valid</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Satisfiable</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Entailed</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Consistent</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M32</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>The Deduction Theorem states that sentence A entails B if and only if:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>(A ∧ B) is satisfiable</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>(A ⇒ B) is valid</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>(A ∨ B) is a tautology</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>¬A is satisfiable</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M33</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following is a limitation of propositional logic?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>It cannot represent true or false values</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>It cannot handle compound propositions using connectives</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>It lacks expressive power to represent objects, properties, and relationships</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>It cannot model conditional statements</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M34</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In First-Order Predicate Logic (FOPL), constants always begin with a:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Capital letter</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Lowercase letter</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Symbol like ∀ or ∃</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Number</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M35</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>The universal quantifier ∀ in FOPL is used to:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>State that a property holds for at least one object in the universe</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>State that a property holds for every object in the universe</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Negate a predicate applied to all objects</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Express a conditional relationship between two predicates</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M36</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which correctly expresses De Morgan's rule for quantifiers?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>¬∀x P is equivalent to ∀x ¬P</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>¬∀x P is equivalent to ∃x ¬P</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>∃x P is equivalent to ∀x P</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>¬∃x P is equivalent to ∃x ¬P</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M37</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which connective expresses "Bob is happy if and only if Mary is dancing"?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>∧ (and)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>∨ (or)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>⇒ (implies)</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>⇔ (bi-conditional)</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M38</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Two sentences are logically equivalent if:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>They have the same number of propositional symbols</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>They are true in the same set of models</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>One logically entails the other in one direction only</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>They can be derived from the same set of axioms</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M39</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In FOPL, a predicate evaluates to:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>A numeric value representing probability</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>A specific named object (constant)</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>True or false, representing a relationship</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>A function value based on its arguments</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M40</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which type of inference involves concluding a general rule from specific observed cases?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Deduction</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Abduction</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Induction</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Resolution</div></div></div>
+
+  <h3 style="color:var(--accent2);margin:2rem 0 1rem;font-size:.95rem;font-weight:700">MODULE 4: Machine Learning</h3>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M41</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which ML workflow step involves identifying relevant properties like the sender or specific words in an email?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Data Preparation</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Feature Extraction</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Training</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Evaluation</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M42</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In the ML workflow, what percentage of data is typically reserved for training?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>20–30%</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>40–50%</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>70–80%</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>90–100%</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M43</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>The evaluation step in the ML workflow measures:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The complexity of the chosen learning algorithm</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>The model's performance on data it has never seen before</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>The quality and quantity of features used in training</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The training speed over the full dataset</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M44</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which type of machine learning is best suited for clustering tasks?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Supervised learning</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Reinforcement learning</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Unsupervised learning</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Transfer learning</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M45</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>What is the primary difference between the training set and the testing set in ML?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The training set contains labeled data; the testing set contains unlabeled data</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>The model learns from the training set and is evaluated on the hidden testing set</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>The testing set is larger and used to improve the model iteratively</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The training set is used to validate the model's final performance</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M46</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following is an example of bias in machine learning?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Using too many features during the feature extraction phase</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Collecting training data from only one demographic group, skewing results</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Evaluating the model using the same data it was trained on</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Choosing an algorithm that is too complex for the task</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M47</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>"Normalizing text by making all letters lowercase" in ML represents:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Feature extraction</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Algorithm selection</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Data manipulation during data preparation</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Model evaluation</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M48</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which correctly lists the three types of machine learning?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Symbolic, Neural, and Hybrid learning</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Deep, Shallow, and Transfer learning</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Supervised, Unsupervised, and Reinforcement learning</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Supervised, Unsupervised, and Semi-supervised learning</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M49</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In Mitchell's ML definition, "experience E" refers to:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The performance metric used to judge the agent's output</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>The computational resources available to the learning algorithm</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>The training data or interactions the agent learns from</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The task the learning agent is trying to accomplish</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M50</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following is NOT a common application of Machine Learning?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Product recommendations</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Voice assistants</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Self-driving cars</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Manual rule-based accounting systems</div></div></div>
+
+  <h3 style="color:var(--accent2);margin:2rem 0 1rem;font-size:.95rem;font-weight:700">MODULE 5: Robotics &amp; AI Applications</h3>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M51</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following accurately defines a robot in the context of AI?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Any software agent that can learn from labeled training data</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>A machine, physical device, or software that uses AI to accomplish tasks autonomously</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>A purely physical device that operates only through pre-defined rules without learning</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>A computer program that exclusively performs natural language processing</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M52</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Who coined the term "robot" in 1920?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Aristotle</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Henry Ford</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Karel Capek</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Ralph Mosher</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M53</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Shakey (1963) is historically significant because it was:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>The first robot to perform surgery on a human patient</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>The first commercial robot arm used in manufacturing</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>The first mobile robot with a radio antenna, CPU, and vision center</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>The first humanoid robot powered by a steam engine</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M54</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Autonomous cars primarily use which device to generate 3D maps of their surroundings?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>GPS</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Radar</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Lidar</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Sonar</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M55</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>The DaVinci Surgical System is best classified as which type of robot?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Preset robot</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Cobot (collaborative robot)</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Stand-alone autonomous robot</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">D</div>Supplementary/remote-controlled robot assisting surgeons</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M56</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>According to the course, robots may replace up to what percentage of current jobs by 2025?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>10%</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>25%</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>40%</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>50%</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M57</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which of the following job roles is listed as HIGH risk for robotic replacement?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Surgeon</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Firefighting supervisor</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Tax preparer</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Emergency management director</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M58</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>What are the five main components of a robot?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>CPU, Memory, Screen, Keyboard, Power Supply</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Sensors, CPU/Controller, Power Supply, Effectors, Actuator System</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Sensors, Camera, Lidar, GPS, Actuators</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Input devices, Output devices, RAM, Storage, Network adapter</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M59</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>Which ethical concern in AI involves algorithms producing systematically unfair results due to biased training data?</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Electronic surveillance</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">B</div>Wealth redistribution</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">C</div>Software bias</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Legal liability</div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">M60</div><div class="q-stem"><span class="tag tag-gen">MCQ</span>In the future, Artificial General Intelligence (AGI) is expected to:</div></div><div class="options"><div class="opt" onclick="pick(this,false)"><div class="opt-letter">A</div>Surpass human intelligence across all domains within five years</div><div class="opt" onclick="pick(this,true)"><div class="opt-letter">B</div>Handle autonomous systems and adapt to environmental changes in 20–25 years</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">C</div>Operate only in narrow, predefined domains with no adaptability</div><div class="opt" onclick="pick(this,false)"><div class="opt-letter">D</div>Be deployed as a physical robot in all industrial settings</div></div></div>
+</div><!-- END MCQ -->
+
+<!-- ========== LOGIC PROOFS ========== -->
+<div class="section-block" id="logic">
+  <div class="section-title"><span class="section-badge">LOGIC</span> Generated Logic Proof Questions</div>
+  <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.9rem">Prove logical equivalences using truth tables. Show all intermediate columns.</p>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">L1</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Using a truth table, prove that: p ⇒ q ⟺ ¬p ∨ q</div><span class="q-marks">6 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><div class="tt-wrap"><table class="tt"><tr><th>p</th><th>q</th><th>¬p</th><th>p⇒q</th><th>¬p∨q</th><th>(p⇒q)⟺(¬p∨q)</th></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td class="result">T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td><td class="result">T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td class="result">T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td class="result">T</td></tr></table></div><strong>Conclusion:</strong> The bi-conditional is TRUE in all rows — the equivalence is a tautology. ✓</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">L2</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Using a truth table, determine when (¬q ∧ (p ⇒ q)) is TRUE.</div><span class="q-marks">6 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><div class="tt-wrap"><table class="tt"><tr><th>p</th><th>q</th><th>¬q</th><th>p⇒q</th><th>¬q∧(p⇒q)</th></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr><tr><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td class="result">T</td></tr></table></div><strong>Conclusion:</strong> The proposition is TRUE <strong>only when both p and q are FALSE</strong>.</div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">L3</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Represent the following using connectives, then construct a combined truth table: (i) It is sunny AND warm &nbsp; (ii) If raining THEN ground is wet &nbsp; (iii) Alarm rings OR power is out &nbsp; (iv) Exam is hard IFF students did not study.</div><span class="q-marks">8 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><strong>Let:</strong> S=sunny, W=warm, R=raining, G=ground wet, A=alarm, P=power out, E=exam hard, N=studied<br><br><strong>(i)</strong> S ∧ W &nbsp;&nbsp; <strong>(ii)</strong> R ⇒ G &nbsp;&nbsp; <strong>(iii)</strong> A ∨ P &nbsp;&nbsp; <strong>(iv)</strong> E ⟺ ¬N<br><br><div class="tt-wrap"><table class="tt"><tr><th>S</th><th>W</th><th>S∧W</th><th>R</th><th>G</th><th>R⇒G</th><th>A</th><th>P</th><th>A∨P</th><th>E</th><th>N</th><th>E⟺¬N</th></tr><tr><td>T</td><td>T</td><td class="result">T</td><td>T</td><td>T</td><td class="result">T</td><td>T</td><td>T</td><td class="result">T</td><td>T</td><td>F</td><td class="result">T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td class="result">T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td class="result">T</td><td>F</td><td>T</td><td class="result">T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td class="result">T</td><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td class="result">T</td></tr></table></div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">L4</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Using a truth table, prove De Morgan's Law: ¬(p ∧ q) ⟺ ¬p ∨ ¬q</div><span class="q-marks">8 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><div class="tt-wrap"><table class="tt"><tr><th>p</th><th>q</th><th>p∧q</th><th>¬(p∧q)</th><th>¬p</th><th>¬q</th><th>¬p∨¬q</th><th>LHS⟺RHS</th></tr><tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td><td class="result">T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td class="result">T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td class="result">T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td class="result">T</td></tr></table></div><strong>Conclusion:</strong> De Morgan's Law verified — the bi-conditional is TRUE in all rows. ✓</div></div>
+</div><!-- END LOGIC -->
+
+<!-- ========== PEAS TASKS ========== -->
+<div class="section-block" id="peas">
+  <div class="section-title"><span class="section-badge">PEAS</span> Generated PEAS Description Tasks</div>
+  <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.9rem">Provide full PEAS descriptions in tabular form for each agent type. Click Show Answer to verify.</p>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">P1</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Provide a PEAS description for an Internet Shopping Agent.</div><span class="q-marks">5 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><div class="tt-wrap"><table class="tt"><tr><th>PEAS</th><th>Details</th></tr><tr><td><strong>Performance</strong></td><td>Best price found, correct product delivered, delivery speed, user satisfaction rating</td></tr><tr><td><strong>Environment</strong></td><td>E-commerce websites, product listings, price comparison pages, user purchase history</td></tr><tr><td><strong>Actuators</strong></td><td>Web browser interface, search queries, form submission, purchase confirmation actions</td></tr><tr><td><strong>Sensors</strong></td><td>Web page HTML content, price data feeds, user input, stock availability status</td></tr></table></div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">P2</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Provide a PEAS description for a Robotic Vacuum Cleaner.</div><span class="q-marks">5 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><div class="tt-wrap"><table class="tt"><tr><th>PEAS</th><th>Details</th></tr><tr><td><strong>Performance</strong></td><td>Percentage of floor cleaned, battery efficiency, obstacle avoidance, time taken per session</td></tr><tr><td><strong>Environment</strong></td><td>Home floors (carpet, tile, hardwood), furniture, walls, docking/charging station</td></tr><tr><td><strong>Actuators</strong></td><td>Drive wheels, suction motor, rotating brushes, bump-and-turn mechanisms</td></tr><tr><td><strong>Sensors</strong></td><td>Dirt sensors, infrared proximity sensors, camera, cliff (drop) sensors, battery gauge</td></tr></table></div></div></div>
+
+  <div class="q-card"><div class="q-header"><div class="q-num">P3</div><div class="q-stem"><span class="tag tag-gen">Generated</span>Provide a PEAS description for a Bank Fraud Detection System.</div><span class="q-marks">5 marks</span></div><button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button><div class="answer-block"><div class="tt-wrap"><table class="tt"><tr><th>PEAS</th><th>Details</th></tr><tr><td><strong>Performance</strong></td><td>Detection accuracy, false positive rate, speed of flagging, financial losses prevented</td></tr><tr><td><strong>Environment</strong></td><td>Online banking transactions, customer account histories, real-time transaction streams</td></tr><tr><td><strong>Actuators</strong></td><td>Transaction block/approval actions, customer alert notifications, account freeze mechanism</td></tr><tr><td><strong>Sensors</strong></td><td>Transaction amount, location, time of day, spending pattern history, customer device fingerprint</td></tr></table></div></div></div>
+</div><!-- END PEAS -->
+
+</div><!-- end sections-wrap -->
+
+<script>
+let answered=0,total=105;
+function updateProgress(){
+  document.getElementById('prog-text').textContent=answered+' / '+total+' answered';
+  document.getElementById('pb-fill').style.width=(answered/total*100)+'%';
+}
+function toggle(btn){
+  const ab=btn.nextElementSibling;
+  if(!ab.classList.contains('visible')){
+    ab.classList.add('visible');
+    btn.textContent='▼ Hide Answer';
+    answered=Math.min(answered+1,total);
+    updateProgress();
+  } else {
+    ab.classList.remove('visible');
+    btn.textContent='▶ Show Answer';
+  }
+}
+function pick(el,correct){
+  const card=el.closest('.q-card');
+  if(card.dataset.done) return;
+  card.dataset.done=1;
+  const opts=card.querySelectorAll('.opt');
+  opts.forEach(o=>{
+    o.style.pointerEvents='none';
+    const isCorrect=o.getAttribute('onclick').includes('true');
+    if(isCorrect) o.classList.add('correct');
+    else if(o===el) o.classList.add('wrong');
+  });
+  answered=Math.min(answered+1,total);
+  updateProgress();
+}
+function revealAll(){
+  document.querySelectorAll('.answer-block').forEach(b=>{
+    if(!b.classList.contains('visible')){
+      b.classList.add('visible');
+      const btn=b.previousElementSibling;
+      if(btn&&btn.classList.contains('ans-btn')) btn.textContent='▼ Hide Answer';
+    }
+  });
+  answered=total; updateProgress();
+}
+function hideAll(){
+  document.querySelectorAll('.answer-block').forEach(b=>{
+    b.classList.remove('visible');
+    const btn=b.previousElementSibling;
+    if(btn&&btn.classList.contains('ans-btn')) btn.textContent='▶ Show Answer';
+  });
+}
+</script>
+</body>
+</html>
