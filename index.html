@@ -133,9 +133,7 @@ table.tt td.result{background:rgba(16,185,129,.1);color:var(--green);font-weight
       <div class="q-stem"><span class="tag tag-orig">Original</span>List the steps and general workflow involved in a Machine Learning (ML) model that classifies an email as either spam or not spam.</div>
       <span class="q-marks">12 marks</span>
     </div>
-    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-      <button class="ans-btn" onclick="toggle(this)">▶ Show Answer</button>
-    </div>
+    <button class="ans-btn" onclick="toggle(this)">&#9658; Show Answer</button>
     <div class="answer-block">
       <strong>Step 1 — Gather Data:</strong> Collect a large dataset of emails, both spam and legitimate (ham), labelled accordingly.<br><br>
       <strong>Step 2 — Feature Extraction:</strong> Identify relevant properties from each email, such as: the sender's address, time sent, subject line keywords, presence of links, and specific words in the body (e.g., "free", "win", "prize").<br><br>
@@ -604,7 +602,12 @@ function updateProgress(){
   document.getElementById('pb-fill').style.width=(answered/total*100)+'%';
 }
 function toggle(btn){
-  const ab=btn.nextElementSibling;
+  // walk forward from btn's parent until we find .answer-block
+  let ab = btn.nextElementSibling;
+  if (!ab || !ab.classList.contains('answer-block')) {
+    ab = btn.parentElement.nextElementSibling;
+  }
+  if (!ab) return;
   if(!ab.classList.contains('visible')){
     ab.classList.add('visible');
     btn.textContent='▼ Hide Answer';
